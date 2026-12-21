@@ -15,7 +15,11 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
+      - name: Show repository contents
+        run: |
+          echo "Branch: $GITHUB_REF_NAME"
+          ls -la
+          find . -maxdepth 3 -not -path './.git/*' | head -60
       - name: Find project folder
         id: find
         run: |
